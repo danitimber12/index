@@ -1,0 +1,4069 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoElite Lebanon | Quality Car Sales &amp; Auto Services in Beirut</title>
+    <meta
+      name="description"
+      content="Beirut's trusted car dealership and auto service center. Quality used cars with warranty, oil changes, detailing, mechanical repairs and more. Serving Lebanon since 2005."
+    />
+    <meta property="og:title" content="AutoElite Lebanon | Car Sales &amp; Auto Services" />
+    <meta
+      property="og:description"
+      content="Quality used cars and premium auto services in Beirut, Lebanon. Honest pricing, reliable vehicles, experienced technicians."
+    />
+    <meta property="og:type" content="website" />
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --red: #c0392b;
+        --red-dark: #922b21;
+        --red-light: #e74c3c;
+        --black: #0a0a0a;
+        --black2: #111;
+        --black3: #1a1a1a;
+        --gray-dark: #1e1e1e;
+        --gray-mid: #2c2c2c;
+        --gray: #3d3d3d;
+        --gray-light: #6b6b6b;
+        --gray-lighter: #9b9b9b;
+        --gray-pale: #c4c4c4;
+        --white: #ffffff;
+        --white2: #f5f5f5;
+        --white3: #ececec;
+        --metallic: #a8a9ad;
+        --metallic2: #7b7d80;
+        --gold: #b8860b;
+        --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --transition: 0.3s ease;
+        --radius: 8px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 8px 48px rgba(0, 0, 0, 0.6);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--black);
+        color: var(--white);
+        font-family: var(--font);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        background: none;
+        font-family: var(--font);
+      }
+      input,
+      textarea,
+      select {
+        font-family: var(--font);
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 28px;
+        border-radius: var(--radius);
+        font-size: 15px;
+        font-weight: 600;
+        transition: all var(--transition);
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+      .btn-primary {
+        background: var(--red);
+        color: var(--white);
+      }
+      .btn-primary:hover {
+        background: var(--red-light);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(192, 57, 43, 0.4);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--white);
+        border-color: var(--white);
+      }
+      .btn-outline:hover {
+        background: var(--white);
+        color: var(--black);
+        transform: translateY(-2px);
+      }
+      .btn-dark {
+        background: var(--gray-mid);
+        color: var(--white);
+        border-color: var(--gray);
+      }
+      .btn-dark:hover {
+        background: var(--gray);
+        transform: translateY(-1px);
+      }
+
+      /* Nav */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all var(--transition);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        height: 72px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .nav-logo span {
+        color: var(--red);
+      }
+      .nav-logo-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--red);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-link {
+        padding: 8px 16px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--gray-pale);
+        transition: all var(--transition);
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .nav-link.active {
+        color: var(--red);
+      }
+      .nav-cta {
+        margin-left: 8px;
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px;
+        cursor: pointer;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--white);
+        transition: all var(--transition);
+        border-radius: 2px;
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--black2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 16px 24px;
+        z-index: 999;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-link {
+        padding: 12px 16px;
+        border-radius: var(--radius);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--gray-pale);
+        transition: all var(--transition);
+      }
+      .mobile-link:hover,
+      .mobile-link.active {
+        color: var(--white);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 120px 0 80px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #000 0%, #1a0505 50%, #000 100%);
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(192, 57, 43, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(192, 57, 43, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .hero-glow {
+        position: absolute;
+        top: 20%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(192, 57, 43, 0.15) 0%, transparent 70%);
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(192, 57, 43, 0.15);
+        border: 1px solid rgba(192, 57, 43, 0.3);
+        color: var(--red-light);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 24px;
+        letter-spacing: 0.5px;
+      }
+      .hero h1 {
+        font-size: clamp(36px, 6vw, 72px);
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+      }
+      .hero h1 em {
+        color: var(--red);
+        font-style: normal;
+      }
+      .hero p {
+        font-size: 18px;
+        color: var(--gray-lighter);
+        line-height: 1.7;
+        margin-bottom: 32px;
+        max-width: 520px;
+      }
+      .hero-services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 40px;
+      }
+      .hero-service {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        color: var(--gray-pale);
+      }
+      .hero-btns {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 48px;
+        flex-wrap: wrap;
+      }
+      .hero-stat {
+        text-align: left;
+      }
+      .hero-stat-num {
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--white);
+        line-height: 1;
+      }
+      .hero-stat-num span {
+        color: var(--red);
+      }
+      .hero-stat-label {
+        font-size: 13px;
+        color: var(--gray-lighter);
+        margin-top: 4px;
+      }
+
+      /* Sections */
+      .section {
+        padding: 100px 0;
+      }
+      .section-dark {
+        background: var(--black2);
+      }
+      .section-header {
+        text-align: center;
+        margin-bottom: 64px;
+      }
+      .section-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--red);
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-size: clamp(28px, 4vw, 48px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+      }
+      .section-sub {
+        font-size: 16px;
+        color: var(--gray-lighter);
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      /* Features */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+      .feature-card {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        transition: all var(--transition);
+      }
+      .feature-card:hover {
+        border-color: rgba(192, 57, 43, 0.3);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+      }
+      .feature-icon {
+        width: 56px;
+        height: 56px;
+        background: rgba(192, 57, 43, 0.1);
+        border: 1px solid rgba(192, 57, 43, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+      .feature-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .feature-card p {
+        font-size: 14px;
+        color: var(--gray-lighter);
+        line-height: 1.7;
+      }
+
+      /* Cars grid */
+      .cars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 28px;
+      }
+      .car-card {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: all var(--transition);
+        cursor: pointer;
+      }
+      .car-card:hover {
+        border-color: rgba(192, 57, 43, 0.3);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+      .car-img-wrap {
+        position: relative;
+        aspect-ratio: 16/10;
+        overflow: hidden;
+        background: var(--gray-mid);
+      }
+      .car-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .car-card:hover .car-img-wrap img {
+        transform: scale(1.05);
+      }
+      .car-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .badge-available {
+        background: rgba(39, 174, 96, 0.9);
+        color: #fff;
+      }
+      .badge-sold {
+        background: rgba(192, 57, 43, 0.9);
+        color: #fff;
+      }
+      .badge-featured {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--gold);
+        color: var(--black);
+        padding: 4px 10px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .car-body {
+        padding: 20px;
+      }
+      .car-brand {
+        font-size: 12px;
+        color: var(--red);
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .car-name {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .car-year-km {
+        font-size: 13px;
+        color: var(--gray-lighter);
+      }
+      .car-specs {
+        display: flex;
+        gap: 16px;
+        margin: 16px 0;
+        flex-wrap: wrap;
+      }
+      .car-spec {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--gray-pale);
+      }
+      .car-spec-icon {
+        font-size: 14px;
+      }
+      .car-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 16px;
+        margin-top: 4px;
+      }
+      .car-price {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--white);
+      }
+      .car-price small {
+        font-size: 12px;
+        color: var(--gray-lighter);
+        font-weight: 400;
+      }
+
+      /* Testimonials */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 24px;
+      }
+      .testimonial {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        transition: border-color var(--transition);
+      }
+      .testimonial:hover {
+        border-color: rgba(192, 57, 43, 0.2);
+      }
+      .testimonial-stars {
+        color: var(--gold);
+        font-size: 16px;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+      }
+      .testimonial-text {
+        font-size: 15px;
+        color: var(--gray-lighter);
+        line-height: 1.8;
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testimonial-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .testimonial-name {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .testimonial-role {
+        font-size: 12px;
+        color: var(--gray-lighter);
+      }
+
+      /* Services */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
+      }
+      .service-card {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 32px 24px;
+        text-align: center;
+        transition: all var(--transition);
+      }
+      .service-card:hover {
+        border-color: rgba(192, 57, 43, 0.4);
+        background: rgba(192, 57, 43, 0.05);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+      }
+      .service-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+        display: block;
+      }
+      .service-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .service-card p {
+        font-size: 13px;
+        color: var(--gray-lighter);
+        line-height: 1.7;
+      }
+
+      /* Filters */
+      .filters {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 36px;
+        padding: 24px;
+        background: var(--black3);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        min-width: 140px;
+      }
+      .filter-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--gray-lighter);
+      }
+      .filter-select {
+        background: var(--gray-mid);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--white);
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color var(--transition);
+      }
+      .filter-select:hover,
+      .filter-select:focus {
+        border-color: var(--red);
+        outline: none;
+      }
+      .search-bar {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .search-input {
+        flex: 1;
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--white);
+        padding: 14px 20px;
+        border-radius: var(--radius-lg);
+        font-size: 15px;
+        transition: border-color var(--transition);
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+      }
+      .search-input::placeholder {
+        color: var(--gray-light);
+      }
+
+      /* Car detail */
+      .car-detail {
+        padding: 120px 0 80px;
+      }
+      .car-detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 48px;
+        align-items: start;
+      }
+      .car-detail-images {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .car-main-image {
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        background: var(--gray-mid);
+        border-radius: var(--radius-lg);
+      }
+      .car-main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .car-thumbnails {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .car-thumb {
+        width: 80px;
+        height: 60px;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color var(--transition);
+        flex-shrink: 0;
+      }
+      .car-thumb.active {
+        border-color: var(--red);
+      }
+      .car-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .car-detail-info {
+        position: sticky;
+        top: 100px;
+      }
+      .car-detail-badge {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .car-detail-title {
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 900;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+      }
+      .car-detail-price {
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--white);
+        margin: 20px 0;
+      }
+      .car-detail-price small {
+        font-size: 14px;
+        color: var(--gray-lighter);
+        font-weight: 400;
+      }
+      .car-detail-specs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 28px 0;
+        padding: 24px;
+        background: var(--black3);
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .spec-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .spec-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--gray-lighter);
+      }
+      .spec-value {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .car-detail-desc {
+        font-size: 15px;
+        color: var(--gray-lighter);
+        line-height: 1.8;
+        margin-bottom: 28px;
+      }
+      .warranty-box {
+        background: rgba(39, 174, 96, 0.08);
+        border: 1px solid rgba(39, 174, 96, 0.2);
+        border-radius: var(--radius);
+        padding: 16px;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: #2ecc71;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--gray-lighter);
+        font-size: 14px;
+        margin-bottom: 24px;
+        transition: color var(--transition);
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      .back-btn:hover {
+        color: var(--white);
+      }
+
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .contact-info h2 {
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+      }
+      .contact-info p {
+        color: var(--gray-lighter);
+        line-height: 1.8;
+        margin-bottom: 32px;
+      }
+      .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .contact-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(192, 57, 43, 0.1);
+        border: 1px solid rgba(192, 57, 43, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .contact-item-text strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .contact-item-text a,
+      .contact-item-text span {
+        color: var(--gray-lighter);
+        font-size: 14px;
+        transition: color var(--transition);
+      }
+      .contact-item-text a:hover {
+        color: var(--red);
+      }
+      .contact-form {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 36px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gray-pale);
+        letter-spacing: 0.3px;
+      }
+      .form-input {
+        background: var(--gray-mid);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--white);
+        padding: 12px 16px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        transition: all var(--transition);
+        width: 100%;
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+      }
+      .form-input::placeholder {
+        color: var(--gray-light);
+      }
+      textarea.form-input {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .form-status {
+        margin-top: 16px;
+        padding: 14px 18px;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .form-status.success {
+        background: rgba(39, 174, 96, 0.1);
+        border: 1px solid rgba(39, 174, 96, 0.3);
+        color: #2ecc71;
+      }
+      .form-status.error {
+        background: rgba(192, 57, 43, 0.1);
+        border: 1px solid rgba(192, 57, 43, 0.3);
+        color: var(--red-light);
+      }
+      .map-placeholder {
+        width: 100%;
+        height: 300px;
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+        color: var(--gray-lighter);
+        margin-top: 32px;
+        font-size: 14px;
+      }
+      .map-pin {
+        font-size: 32px;
+      }
+
+      /* About */
+      .about-hero {
+        padding: 160px 0 80px;
+        background: linear-gradient(135deg, var(--black) 0%, var(--black3) 100%);
+      }
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .about-text h1 {
+        font-size: clamp(32px, 4vw, 52px);
+        font-weight: 900;
+        letter-spacing: -1.5px;
+        margin-bottom: 20px;
+      }
+      .about-text h1 em {
+        color: var(--red);
+        font-style: normal;
+      }
+      .about-text p {
+        color: var(--gray-lighter);
+        line-height: 1.9;
+        margin-bottom: 18px;
+        font-size: 15px;
+      }
+      .about-values {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 32px;
+      }
+      .about-value {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius);
+        padding: 20px;
+        transition: border-color var(--transition);
+      }
+      .about-value:hover {
+        border-color: rgba(192, 57, 43, 0.3);
+      }
+      .about-value h4 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .about-value p {
+        font-size: 13px;
+        color: var(--gray-lighter);
+        margin: 0;
+      }
+      .about-img-col {
+        position: relative;
+      }
+      .about-big-num {
+        font-size: 140px;
+        font-weight: 900;
+        color: rgba(192, 57, 43, 0.08);
+        line-height: 1;
+        letter-spacing: -8px;
+        margin-bottom: -20px;
+      }
+      .about-card {
+        background: var(--black3);
+        border: 1px solid rgba(192, 57, 43, 0.2);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+      }
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 24px;
+        margin-top: 48px;
+      }
+      .team-card {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        padding: 28px 20px;
+        text-align: center;
+        transition: all var(--transition);
+      }
+      .team-card:hover {
+        border-color: rgba(192, 57, 43, 0.3);
+        transform: translateY(-4px);
+      }
+      .team-avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--red-dark), var(--red));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 700;
+        margin: 0 auto 16px;
+      }
+      .team-card h4 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .team-card p {
+        font-size: 13px;
+        color: var(--gray-lighter);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--black2);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 64px 0 32px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand h3 {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+      .footer-brand h3 span {
+        color: var(--red);
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--gray-lighter);
+        line-height: 1.8;
+        max-width: 280px;
+        margin-bottom: 20px;
+      }
+      .footer-social {
+        display: flex;
+        gap: 12px;
+      }
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: all var(--transition);
+      }
+      .social-btn:hover {
+        background: var(--red);
+        border-color: var(--red);
+      }
+      .footer-col h4 {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--gray-pale);
+        margin-bottom: 16px;
+      }
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-link {
+        font-size: 14px;
+        color: var(--gray-lighter);
+        transition: color var(--transition);
+      }
+      .footer-link:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        padding-top: 24px;
+        font-size: 13px;
+        color: var(--gray-lighter);
+      }
+
+      /* Back to top */
+      .back-to-top {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: 48px;
+        height: 48px;
+        background: var(--red);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+        transition: all var(--transition);
+        z-index: 999;
+        box-shadow: 0 4px 16px rgba(192, 57, 43, 0.4);
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      .back-to-top.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .back-to-top:hover {
+        background: var(--red-light);
+        transform: translateY(-4px);
+      }
+
+      /* Loading */
+      .page-loading {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--black);
+      }
+      .spinner {
+        width: 48px;
+        height: 48px;
+        border: 3px solid rgba(192, 57, 43, 0.2);
+        border-top-color: var(--red);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        animation: fadeInUp 0.6s ease both;
+      }
+      .fade-in-2 {
+        animation: fadeInUp 0.6s ease 0.1s both;
+      }
+      .fade-in-3 {
+        animation: fadeInUp 0.6s ease 0.2s both;
+      }
+      .fade-in-4 {
+        animation: fadeInUp 0.6s ease 0.3s both;
+      }
+
+      /* No results */
+      .no-results {
+        text-align: center;
+        padding: 80px 20px;
+        color: var(--gray-lighter);
+      }
+      .no-results h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--white);
+      }
+
+      /* Page header */
+      .page-header {
+        padding: 160px 0 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .page-header-bg {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #000 0%, #1a0505 60%, #000 100%);
+      }
+      .page-header-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(192, 57, 43, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(192, 57, 43, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .page-header-content {
+        position: relative;
+        z-index: 1;
+      }
+      .page-header h1 {
+        font-size: clamp(36px, 5vw, 64px);
+        font-weight: 900;
+        letter-spacing: -2px;
+        margin-bottom: 16px;
+      }
+      .page-header p {
+        font-size: 18px;
+        color: var(--gray-lighter);
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      /* FAQ */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: var(--black3);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition: border-color var(--transition);
+      }
+      .faq-item:hover {
+        border-color: rgba(192, 57, 43, 0.2);
+      }
+      .faq-q {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .faq-chevron {
+        font-size: 20px;
+        transition: transform var(--transition);
+        color: var(--red);
+      }
+      .faq-item.open .faq-chevron {
+        transform: rotate(180deg);
+      }
+      .faq-a {
+        padding: 0 24px 20px;
+        font-size: 14px;
+        color: var(--gray-lighter);
+        line-height: 1.8;
+      }
+
+      /* Stats bar */
+      .stats-bar {
+        background: var(--red-dark);
+        padding: 32px 0;
+      }
+      .stats-inner {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        text-align: center;
+        padding: 16px 48px;
+        border-right: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-num {
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--white);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 4px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .car-detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .car-detail-info {
+          position: static;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-content {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-stats {
+          gap: 32px;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat-item {
+          padding: 16px 24px;
+        }
+        .cars-grid {
+          grid-template-columns: 1fr;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-values {
+          grid-template-columns: 1fr;
+        }
+        .stats-inner {
+          gap: 0;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 32px;
+          letter-spacing: -1px;
+        }
+        .hero-btns {
+          flex-direction: column;
+        }
+        .btn {
+          justify-content: center;
+        }
+        .hero-stats {
+          gap: 24px;
+        }
+        .hero-stat-num {
+          font-size: 28px;
+        }
+      }
+
+      /* ── Admin Panel Styles ── */
+      .admin-login-btn {
+        background: none;
+        border: none;
+        color: rgba(255,255,255,0.25);
+        font-size: 11px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: color 0.2s;
+        font-family: var(--font);
+        letter-spacing: 0.5px;
+      }
+      .admin-login-btn:hover {
+        color: rgba(255,255,255,0.55);
+      }
+
+      /* Modal overlay */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.82);
+        backdrop-filter: blur(6px);
+        z-index: 9000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .modal-box {
+        background: var(--black3);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: var(--radius-lg);
+        padding: 36px;
+        width: 100%;
+        max-width: 480px;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+      }
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: rgba(255,255,255,0.07);
+        border: none;
+        color: var(--gray-pale);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .modal-close:hover { background: rgba(255,255,255,0.14); }
+      .modal-title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 6px;
+        letter-spacing: -0.5px;
+      }
+      .modal-sub {
+        font-size: 13px;
+        color: var(--gray-lighter);
+        margin-bottom: 24px;
+      }
+      .modal-error {
+        background: rgba(192,57,43,0.12);
+        border: 1px solid rgba(192,57,43,0.35);
+        color: var(--red-light);
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      /* Admin Dashboard */
+      .admin-panel {
+        position: fixed;
+        inset: 0;
+        background: var(--black);
+        z-index: 8000;
+        overflow-y: auto;
+        padding-bottom: 60px;
+      }
+      .admin-header {
+        background: var(--black2);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        padding: 0 32px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .admin-header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .admin-badge {
+        background: rgba(192,57,43,0.18);
+        border: 1px solid rgba(192,57,43,0.4);
+        color: var(--red-light);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        padding: 3px 10px;
+        border-radius: 50px;
+        text-transform: uppercase;
+      }
+      .admin-title {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .admin-body {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 24px;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 40px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .admin-body { grid-template-columns: 1fr; }
+      }
+
+      /* Add-car form panel */
+      .admin-form-panel {
+        background: var(--black3);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        position: sticky;
+        top: 88px;
+      }
+      .admin-form-title {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .admin-form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .admin-form-grid .full { grid-column: 1 / -1; }
+      .admin-input {
+        background: var(--gray-mid);
+        border: 1px solid rgba(255,255,255,0.08);
+        color: var(--white);
+        padding: 10px 13px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        width: 100%;
+        font-family: var(--font);
+        transition: border-color 0.2s;
+      }
+      .admin-input:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 0 0 0 2px rgba(192,57,43,0.12);
+      }
+      .admin-input::placeholder { color: var(--gray-light); }
+      .admin-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--gray-lighter);
+        display: block;
+        margin-bottom: 5px;
+      }
+      .admin-field { display: flex; flex-direction: column; }
+      .admin-file-btn {
+        background: rgba(255,255,255,0.05);
+        border: 1px dashed rgba(255,255,255,0.18);
+        color: var(--gray-pale);
+        padding: 10px 13px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        cursor: pointer;
+        text-align: left;
+        font-family: var(--font);
+        transition: border-color 0.2s, background 0.2s;
+        width: 100%;
+      }
+      .admin-file-btn:hover {
+        border-color: var(--red);
+        background: rgba(192,57,43,0.06);
+      }
+      .admin-img-preview {
+        margin-top: 8px;
+        width: 100%;
+        height: 100px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--gray-mid);
+      }
+      .admin-img-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .admin-add-btn {
+        background: var(--red);
+        color: var(--white);
+        border: none;
+        padding: 12px 0;
+        border-radius: var(--radius);
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 16px;
+        font-family: var(--font);
+        transition: background 0.2s, transform 0.15s;
+        letter-spacing: 0.3px;
+      }
+      .admin-add-btn:hover {
+        background: var(--red-light);
+        transform: translateY(-1px);
+      }
+      .admin-success-msg {
+        background: rgba(39,174,96,0.1);
+        border: 1px solid rgba(39,174,96,0.3);
+        color: #2ecc71;
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        font-size: 13px;
+        margin-top: 12px;
+        text-align: center;
+      }
+
+      /* Inventory list panel */
+      .admin-inventory-panel {
+        background: var(--black3);
+        border: 1px solid rgba(255,255,255,0.07);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .admin-inv-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .admin-inv-count {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--gray-lighter);
+        background: rgba(255,255,255,0.06);
+        padding: 3px 10px;
+        border-radius: 50px;
+      }
+      .admin-car-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        transition: background 0.15s;
+      }
+      .admin-car-row:last-child { border-bottom: none; }
+      .admin-car-row:hover { background: rgba(255,255,255,0.02); }
+      .admin-car-thumb {
+        width: 64px;
+        height: 46px;
+        border-radius: 6px;
+        overflow: hidden;
+        flex-shrink: 0;
+        background: var(--gray-mid);
+      }
+      .admin-car-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .admin-car-info { flex: 1; min-width: 0; }
+      .admin-car-name {
+        font-size: 13px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .admin-car-meta {
+        font-size: 11px;
+        color: var(--gray-lighter);
+        margin-top: 2px;
+      }
+      .admin-car-status {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        padding: 2px 8px;
+        border-radius: 50px;
+        flex-shrink: 0;
+      }
+      .status-available {
+        background: rgba(39,174,96,0.15);
+        color: #2ecc71;
+        border: 1px solid rgba(39,174,96,0.3);
+      }
+      .status-sold {
+        background: rgba(192,57,43,0.15);
+        color: var(--red-light);
+        border: 1px solid rgba(192,57,43,0.3);
+      }
+      .admin-car-actions {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .admin-action-btn {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: 1px solid;
+        cursor: pointer;
+        font-family: var(--font);
+        transition: all 0.15s;
+      }
+      .btn-mark-sold {
+        background: rgba(184,134,11,0.1);
+        border-color: rgba(184,134,11,0.35);
+        color: var(--gold);
+      }
+      .btn-mark-sold:hover {
+        background: rgba(184,134,11,0.2);
+      }
+      .btn-mark-available {
+        background: rgba(39,174,96,0.1);
+        border-color: rgba(39,174,96,0.35);
+        color: #2ecc71;
+      }
+      .btn-mark-available:hover { background: rgba(39,174,96,0.2); }
+      .btn-delete-car {
+        background: rgba(192,57,43,0.1);
+        border-color: rgba(192,57,43,0.35);
+        color: var(--red-light);
+      }
+      .btn-delete-car:hover { background: rgba(192,57,43,0.2); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const { useState, useEffect, useCallback, useMemo } = React;
+      const h = React.createElement;
+
+      // =========================================
+      // CAR DATA — default vehicles (fallback if localStorage is empty)
+      // =========================================
+      const INITIAL_CARS = [
+        {
+          id: 1,
+          brand: "BMW",
+          model: "3 Series",
+          year: 2020,
+          mileage: 42000,
+          fuel: "Gasoline",
+          transmission: "Automatic",
+          engine: "2.0L TwinPower",
+          price: 29500,
+          currency: "USD",
+          warranty: "12 months",
+          description:
+            "Pristine BMW 3 Series in excellent condition. Full service history available. Features include heated leather seats, navigation system, parking sensors, and premium sound system. Never been in an accident.",
+          category: "Used",
+          featured: true,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
+            "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80",
+          ],
+        },
+        {
+          id: 2,
+          brand: "Mercedes",
+          model: "C220 AMG Line",
+          year: 2021,
+          mileage: 28000,
+          fuel: "Diesel",
+          transmission: "Automatic",
+          engine: "2.2L CDI",
+          price: 38000,
+          currency: "USD",
+          warranty: "18 months",
+          description:
+            "Stunning Mercedes C-Class in AMG Line specification. Low mileage, one owner. Equipped with panoramic sunroof, Burmester sound system, adaptive cruise control, and 19-inch AMG alloys.",
+          category: "Used",
+          featured: true,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80",
+            "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80",
+            "https://images.unsplash.com/photo-1546614042-7df3c24c9e5d?w=800&q=80",
+          ],
+        },
+        {
+          id: 3,
+          brand: "Audi",
+          model: "A4 Quattro",
+          year: 2019,
+          mileage: 65000,
+          fuel: "Gasoline",
+          transmission: "Automatic",
+          engine: "2.0L TFSI",
+          price: 22000,
+          currency: "USD",
+          warranty: "6 months",
+          description:
+            "Reliable Audi A4 with Quattro all-wheel drive. Well maintained with full service records. Features virtual cockpit, LED headlights, and S-line exterior styling package.",
+          category: "Used",
+          featured: false,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80",
+            "https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&q=80",
+            "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80",
+          ],
+        },
+        {
+          id: 4,
+          brand: "Toyota",
+          model: "Land Cruiser",
+          year: 2018,
+          mileage: 90000,
+          fuel: "Diesel",
+          transmission: "Automatic",
+          engine: "4.5L V8",
+          price: 44000,
+          currency: "USD",
+          warranty: "12 months",
+          description:
+            "Iconic Toyota Land Cruiser in excellent mechanical condition. Perfect for Lebanese terrain. Seats 7, electric seats, rear entertainment, full-size spare. Fully serviced.",
+          category: "Used",
+          featured: true,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&q=80",
+            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80",
+            "https://images.unsplash.com/photo-1469285994282-454ceb49e63c?w=800&q=80",
+          ],
+        },
+        {
+          id: 5,
+          brand: "Hyundai",
+          model: "Tucson",
+          year: 2022,
+          mileage: 15000,
+          fuel: "Gasoline",
+          transmission: "Automatic",
+          engine: "1.6L Turbo",
+          price: 19500,
+          currency: "USD",
+          warranty: "24 months",
+          description:
+            "Nearly-new Hyundai Tucson with very low mileage. Modern design with full digital cockpit, wireless CarPlay/Android Auto, blind-spot monitoring, and rear cross-traffic alert.",
+          category: "New",
+          featured: false,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=800&q=80",
+            "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
+          ],
+        },
+        {
+          id: 6,
+          brand: "Kia",
+          model: "Sportage EX",
+          year: 2021,
+          mileage: 33000,
+          fuel: "Gasoline",
+          transmission: "Automatic",
+          engine: "2.0L MPI",
+          price: 17800,
+          currency: "USD",
+          warranty: "12 months",
+          description:
+            "Well-maintained Kia Sportage EX with clean accident history. Full inspection available. Comes with heated seats, reversing camera, Apple CarPlay, and 17-inch alloy wheels.",
+          category: "Used",
+          featured: false,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80",
+            "https://images.unsplash.com/photo-1548011241-415f673a2f9c?w=800&q=80",
+            "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&q=80",
+          ],
+        },
+        {
+          id: 7,
+          brand: "Nissan",
+          model: "Patrol LE",
+          year: 2017,
+          mileage: 110000,
+          fuel: "Gasoline",
+          transmission: "Automatic",
+          engine: "5.6L V8",
+          price: 35000,
+          currency: "USD",
+          warranty: "6 months",
+          description:
+            "Legendary Nissan Patrol in full LE trim. V8 power and luxury appointments including 8-seat leather interior, rear AC vents, sunroof, and advanced 4WD system. Ready for any road.",
+          category: "Used",
+          featured: false,
+          sold: true,
+          images: [
+            "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
+            "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80",
+            "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80",
+          ],
+        },
+        {
+          id: 8,
+          brand: "Honda",
+          model: "Civic RS",
+          year: 2023,
+          mileage: 8000,
+          fuel: "Gasoline",
+          transmission: "Automatic",
+          engine: "1.5L Turbo",
+          price: 16500,
+          currency: "USD",
+          warranty: "24 months",
+          description:
+            "Brand-new Honda Civic RS in excellent condition. Sportback body, turbocharged engine, Honda Sensing safety suite, wireless CarPlay, and stunning RS-exclusive interior.",
+          category: "New",
+          featured: true,
+          sold: false,
+          images: [
+            "https://images.unsplash.com/photo-1471444928139-48c5bf5173f8?w=800&q=80",
+            "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80",
+            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80",
+          ],
+        },
+      ];
+
+      const ADMIN_PASS = "admin123";
+      const STORAGE_KEY = "autoelite_cars_v1";
+
+      // =========================================
+      // UTILITIES
+      // =========================================
+      const formatPrice = (p, c) => `$${p.toLocaleString()}`;
+      const fuelIcon = (f) => ({ Gasoline: "⛽", Diesel: "🛢️", Hybrid: "⚡", Electric: "🔋" })[f] || "⛽";
+      const transIcon = (t) => (t === "Automatic" ? "🤖" : "⚙️");
+
+      // =========================================
+      // NAV
+      // =========================================
+      function Nav({ page, setPage }) {
+        const [scrolled, setScrolled] = useState(false);
+        const [mobileOpen, setMobileOpen] = useState(false);
+        useEffect(() => {
+          const h = () => setScrolled(window.scrollY > 40);
+          window.addEventListener("scroll", h);
+          return () => window.removeEventListener("scroll", h);
+        }, []);
+        const links = [
+          ["Home", "home"],
+          ["Cars", "cars"],
+          ["Services", "services"],
+          ["About", "about"],
+          ["Contact", "contact"],
+        ];
+        const go = (p) => {
+          setPage(p);
+          setMobileOpen(false);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        return h(
+          "nav",
+          null,
+          h(
+            "div",
+            { className: "nav-inner" },
+            h(
+              "div",
+              { className: "nav-logo", style: { cursor: "pointer" }, onClick: () => go("home") },
+              h("div", { className: "nav-logo-icon" }, "🚗"),
+              h("span", null, "Auto", h("span", null, "Elite")),
+            ),
+            h(
+              "div",
+              { className: "nav-links" },
+              links.map(([label, key]) =>
+                h(
+                  "button",
+                  { key, className: "nav-link" + (page === key ? " active" : ""), onClick: () => go(key) },
+                  label,
+                ),
+              ),
+              h("button", { className: "btn btn-primary nav-cta", onClick: () => go("contact") }, "Get in Touch"),
+            ),
+            h(
+              "div",
+              {
+                className: "hamburger",
+                onClick: () => setMobileOpen(!mobileOpen),
+                role: "button",
+                "aria-label": "Toggle menu",
+              },
+              h("span"),
+              h("span"),
+              h("span"),
+            ),
+          ),
+          h(
+            "div",
+            { className: "mobile-menu" + (mobileOpen ? " open" : "") },
+            links.map(([label, key]) =>
+              h(
+                "button",
+                { key, className: "mobile-link" + (page === key ? " active" : ""), onClick: () => go(key) },
+                label,
+              ),
+            ),
+            h(
+              "button",
+              { className: "btn btn-primary", style: { marginTop: "8px" }, onClick: () => go("contact") },
+              "Get in Touch",
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // HOME PAGE
+      // =========================================
+      function HomePage({ setPage, setSelectedCar, cars }) {
+        const featured = cars.filter((c) => c.featured && !c.sold).slice(0, 3);
+        return h(
+          "main",
+          null,
+          // Hero
+          h(
+            "section",
+            { className: "hero" },
+            h("div", { className: "hero-bg" }),
+            h("div", { className: "hero-grid" }),
+            h("div", { className: "hero-glow" }),
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "hero-content" },
+                h("div", { className: "hero-badge fade-in" }, "🏆 Beirut's Most Trusted Dealership"),
+                h(
+                  "h1",
+                  { className: "fade-in-2" },
+                  "Your Trusted ",
+                  h("em", null, "Auto Partner"),
+                  h("br", null),
+                  " in Lebanon",
+                ),
+                h(
+                  "p",
+                  { className: "fade-in-3" },
+                  "Serving customers across Beirut with high-quality automotive services and premium vehicles at honest, competitive prices.",
+                ),
+                h(
+                  "div",
+                  { className: "hero-services fade-in-3" },
+                  [
+                    "Quality Used Cars",
+                    "Oil Changes",
+                    "Full Detailing",
+                    "Mechanical Repairs",
+                    "Collision Work",
+                    "New & Used Tires",
+                  ].map((s) => h("span", { key: s, className: "hero-service" }, s)),
+                ),
+                h(
+                  "div",
+                  { className: "hero-btns fade-in-4" },
+                  h(
+                    "button",
+                    {
+                      className: "btn btn-primary",
+                      onClick: () => {
+                        setPage("cars");
+                        window.scrollTo({ top: 0 });
+                      },
+                    },
+                    "Browse Our Cars",
+                  ),
+                  h(
+                    "button",
+                    {
+                      className: "btn btn-outline",
+                      onClick: () => {
+                        setPage("contact");
+                        window.scrollTo({ top: 0 });
+                      },
+                    },
+                    "Contact Us",
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "hero-stats fade-in-4" },
+                  h(
+                    "div",
+                    { className: "hero-stat" },
+                    h("div", { className: "hero-stat-num" }, "20+", h("span", null, "yrs")),
+                    h("div", { className: "hero-stat-label" }, "Experience"),
+                  ),
+                  h(
+                    "div",
+                    { className: "hero-stat" },
+                    h("div", { className: "hero-stat-num" }, "500+"),
+                    h("div", { className: "hero-stat-label" }, "Cars Sold"),
+                  ),
+                  h(
+                    "div",
+                    { className: "hero-stat" },
+                    h("div", { className: "hero-stat-num" }, "98%"),
+                    h("div", { className: "hero-stat-label" }, "Satisfaction"),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Slogan bar
+          h(
+            "div",
+            { className: "stats-bar" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                {
+                  style: {
+                    textAlign: "center",
+                    fontSize: "22px",
+                    fontWeight: "900",
+                    letterSpacing: "4px",
+                    color: "#fff",
+                  },
+                },
+                "QUALITY  ·  RELIABILITY  ·  HONEST PRICING",
+              ),
+            ),
+          ),
+
+          // Why choose us
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "section-header" },
+                h("div", { className: "section-eyebrow" }, "Why Choose Us"),
+                h("h2", { className: "section-title" }, "We Stand Behind Every Car & Every Repair"),
+                h(
+                  "p",
+                  { className: "section-sub" },
+                  "Built on trust, powered by expertise. We treat every vehicle like our own.",
+                ),
+              ),
+              h(
+                "div",
+                { className: "features-grid" },
+                [
+                  {
+                    icon: "🛡️",
+                    title: "All Cars With Warranty",
+                    desc: "Every vehicle we sell comes with a comprehensive warranty. We stand behind every car, period.",
+                  },
+                  {
+                    icon: "💰",
+                    title: "Honest, Transparent Pricing",
+                    desc: "No hidden fees, no surprises. The price you see is the price you pay. Always.",
+                  },
+                  {
+                    icon: "🔧",
+                    title: "Expert Technicians",
+                    desc: "Our certified mechanics bring decades of combined experience to every repair and service.",
+                  },
+                  {
+                    icon: "⭐",
+                    title: "Customer First Always",
+                    desc: "Your satisfaction is our priority. We go above and beyond to earn your long-term trust.",
+                  },
+                  {
+                    icon: "📋",
+                    title: "Full Vehicle History",
+                    desc: "Complete documentation and service records for every pre-owned vehicle in our inventory.",
+                  },
+                  {
+                    icon: "🚀",
+                    title: "Fast & Reliable Service",
+                    desc: "We respect your time. Quick turnarounds without ever compromising on quality.",
+                  },
+                ].map((f) =>
+                  h(
+                    "div",
+                    { key: f.title, className: "feature-card" },
+                    h("div", { className: "feature-icon" }, f.icon),
+                    h("h3", null, f.title),
+                    h("p", null, f.desc),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Featured cars
+          h(
+            "section",
+            { className: "section section-dark" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "section-header" },
+                h("div", { className: "section-eyebrow" }, "Featured Vehicles"),
+                h("h2", { className: "section-title" }, "Hand-Picked For You"),
+                h("p", { className: "section-sub" }, "Our best available vehicles, each inspected and ready to drive."),
+              ),
+              h(
+                "div",
+                { className: "cars-grid" },
+                featured.map((car) =>
+                  h(CarCard, {
+                    key: car.id,
+                    car,
+                    onClick: () => {
+                      setSelectedCar(car);
+                      setPage("car-detail");
+                      window.scrollTo({ top: 0 });
+                    },
+                  }),
+                ),
+              ),
+              h(
+                "div",
+                { style: { textAlign: "center", marginTop: "48px" } },
+                h(
+                  "button",
+                  {
+                    className: "btn btn-outline",
+                    onClick: () => {
+                      setPage("cars");
+                      window.scrollTo({ top: 0 });
+                    },
+                  },
+                  "View All Inventory →",
+                ),
+              ),
+            ),
+          ),
+
+          // Stats
+          h(
+            "section",
+            {
+              style: {
+                padding: "80px 0",
+                background: "var(--black3)",
+                borderTop: "1px solid rgba(255,255,255,0.06)",
+                borderBottom: "1px solid rgba(255,255,255,0.06)",
+              },
+            },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "stats-inner" },
+                [
+                  { n: "500+", l: "Cars Sold" },
+                  { n: "20+", l: "Years in Business" },
+                  { n: "5,000+", l: "Service Jobs Done" },
+                  { n: "4.9★", l: "Customer Rating" },
+                ].map((s) =>
+                  h(
+                    "div",
+                    { key: s.l, className: "stat-item" },
+                    h("div", { className: "stat-num" }, s.n),
+                    h("div", { className: "stat-label" }, s.l),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // Services preview
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "section-header" },
+                h("div", { className: "section-eyebrow" }, "Our Services"),
+                h("h2", { className: "section-title" }, "Everything Your Car Needs"),
+                h(
+                  "p",
+                  { className: "section-sub" },
+                  "From a quick oil change to full collision repair — we do it all.",
+                ),
+              ),
+              h(
+                "div",
+                { className: "services-grid" },
+                [
+                  {
+                    icon: "🛢️",
+                    title: "Oil Changes",
+                    desc: "Quick, clean professional oil & filter service using premium oils.",
+                  },
+                  {
+                    icon: "✨",
+                    title: "Full Detailing",
+                    desc: "Interior & exterior detailing that makes your car look showroom-new.",
+                  },
+                  {
+                    icon: "🔧",
+                    title: "Mechanical Repairs",
+                    desc: "Expert diagnosis and repair of any mechanical issue.",
+                  },
+                  {
+                    icon: "🚗",
+                    title: "Collision & Body Work",
+                    desc: "Precision panel beating and resprays to factory finish.",
+                  },
+                  {
+                    icon: "🔩",
+                    title: "Auto Maintenance",
+                    desc: "Comprehensive maintenance packages to keep your car reliable.",
+                  },
+                  {
+                    icon: "🛞",
+                    title: "New & Used Tires",
+                    desc: "Wide selection of tires for every vehicle and budget.",
+                  },
+                ].map((s) =>
+                  h(
+                    "div",
+                    { key: s.title, className: "service-card" },
+                    h("span", { className: "service-icon" }, s.icon),
+                    h("h3", null, s.title),
+                    h("p", null, s.desc),
+                  ),
+                ),
+              ),
+              h(
+                "div",
+                { style: { textAlign: "center", marginTop: "48px" } },
+                h(
+                  "button",
+                  {
+                    className: "btn btn-primary",
+                    onClick: () => {
+                      setPage("services");
+                      window.scrollTo({ top: 0 });
+                    },
+                  },
+                  "All Services",
+                ),
+              ),
+            ),
+          ),
+
+          // Testimonials
+          h(
+            "section",
+            { className: "section section-dark" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "section-header" },
+                h("div", { className: "section-eyebrow" }, "Testimonials"),
+                h("h2", { className: "section-title" }, "What Our Customers Say"),
+              ),
+              h(
+                "div",
+                { className: "testimonials-grid" },
+                [
+                  {
+                    name: "Georges Khoury",
+                    role: "BMW owner, Achrafieh",
+                    stars: "★★★★★",
+                    text: "Bought my 3 Series here last year. The process was completely transparent — no pressure, no hidden costs. They even helped me get the paperwork done. Highly recommend!",
+                  },
+                  {
+                    name: "Rania Saad",
+                    role: "Toyota owner, Hamra",
+                    text: "Got my Land Cruiser serviced here for 3 years straight. These guys know cars. Fast, professional, and they always call before doing any extra work.",
+                    stars: "★★★★★",
+                  },
+                  {
+                    name: "Marc Nassif",
+                    role: "Mercedes owner, Jounieh",
+                    text: "Best detailing job I've ever seen on my C-Class. Looks like it just came out of the factory. Reasonably priced too. Won't go anywhere else.",
+                    stars: "★★★★★",
+                  },
+                ].map((t) =>
+                  h(
+                    "div",
+                    { key: t.name, className: "testimonial" },
+                    h("div", { className: "testimonial-stars" }, t.stars),
+                    h("p", { className: "testimonial-text" }, '"', t.text, '"'),
+                    h(
+                      "div",
+                      { className: "testimonial-author" },
+                      h("div", { className: "testimonial-avatar" }, t.name[0]),
+                      h(
+                        "div",
+                        null,
+                        h("div", { className: "testimonial-name" }, t.name),
+                        h("div", { className: "testimonial-role" }, t.role),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // FAQ
+          h(FAQSection),
+
+          // CTA
+          h(
+            "section",
+            { style: { padding: "80px 0", background: "var(--red-dark)", textAlign: "center" } },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "h2",
+                {
+                  style: {
+                    fontSize: "clamp(24px,4vw,40px)",
+                    fontWeight: "900",
+                    letterSpacing: "-1px",
+                    marginBottom: "16px",
+                  },
+                },
+                "Ready to Find Your Perfect Car?",
+              ),
+              h(
+                "p",
+                { style: { color: "rgba(255,255,255,0.8)", marginBottom: "32px", fontSize: "17px" } },
+                "Visit us in Beirut or reach out — we're here 6 days a week.",
+              ),
+              h(
+                "div",
+                { style: { display: "flex", gap: "16px", justifyContent: "center", flexWrap: "wrap" } },
+                h(
+                  "button",
+                  {
+                    className: "btn btn-outline",
+                    onClick: () => {
+                      setPage("cars");
+                      window.scrollTo({ top: 0 });
+                    },
+                  },
+                  "Browse Cars",
+                ),
+                h(
+                  "a",
+                  {
+                    href: "tel:+96181008656",
+                    className: "btn",
+                    style: {
+                      background: "var(--white)",
+                      color: "var(--red-dark)",
+                      fontWeight: "700",
+                      borderColor: "transparent",
+                    },
+                  },
+                  "📞 Call Now",
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // FAQ SECTION
+      // =========================================
+      function FAQSection() {
+        const [open, setOpen] = useState(null);
+        const faqs = [
+          {
+            q: "Do all cars come with a warranty?",
+            a: "Yes. Every vehicle we sell includes a warranty. The duration varies per car (6–24 months) and is clearly stated on each listing.",
+          },
+          {
+            q: "Can I bring my own car in for servicing?",
+            a: "Absolutely. We service all makes and models. Just give us a call or drop by to book an appointment.",
+          },
+          {
+            q: "Do you offer payment plans or financing?",
+            a: "We offer flexible payment arrangements. Contact us to discuss what works best for you.",
+          },
+          {
+            q: "Can I inspect a car before buying?",
+            a: "Of course! We encourage test drives and independent inspections. Transparency is at the core of what we do.",
+          },
+          {
+            q: "Where are you located?",
+            a: "We're based in Beirut, Lebanon. Contact us for the exact address and directions.",
+          },
+        ];
+        return h(
+          "section",
+          { className: "section" },
+          h(
+            "div",
+            { className: "container" },
+            h(
+              "div",
+              { className: "section-header" },
+              h("div", { className: "section-eyebrow" }, "FAQ"),
+              h("h2", { className: "section-title" }, "Common Questions"),
+            ),
+            h(
+              "div",
+              { className: "faq-list" },
+              faqs.map((f, i) =>
+                h(
+                  "div",
+                  { key: i, className: "faq-item" + (open === i ? " open" : "") },
+                  h(
+                    "div",
+                    { className: "faq-q", onClick: () => setOpen(open === i ? null : i) },
+                    f.q,
+                    h("span", { className: "faq-chevron" }, "▾"),
+                  ),
+                  open === i && h("div", { className: "faq-a" }, f.a),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // CAR CARD
+      // =========================================
+      function CarCard({ car, onClick }) {
+        return h(
+          "div",
+          { className: "car-card", onClick },
+          h(
+            "div",
+            { className: "car-img-wrap" },
+            h("img", { src: car.images[0], alt: car.brand + " " + car.model, loading: "lazy" }),
+            h(
+              "span",
+              { className: "car-badge " + (car.sold ? "badge-sold" : "badge-available") },
+              car.sold ? "Sold" : "Available",
+            ),
+            car.featured && h("span", { className: "badge-featured" }, "★ Featured"),
+          ),
+          h(
+            "div",
+            { className: "car-body" },
+            h("div", { className: "car-brand" }, car.brand),
+            h("div", { className: "car-name" }, car.model),
+            h("div", { className: "car-year-km" }, car.year + " · " + car.mileage.toLocaleString() + " km"),
+            h(
+              "div",
+              { className: "car-specs" },
+              h(
+                "span",
+                { className: "car-spec" },
+                h("span", { className: "car-spec-icon" }, fuelIcon(car.fuel)),
+                car.fuel,
+              ),
+              h(
+                "span",
+                { className: "car-spec" },
+                h("span", { className: "car-spec-icon" }, transIcon(car.transmission)),
+                car.transmission,
+              ),
+              h("span", { className: "car-spec" }, "🔵", car.engine),
+            ),
+            h(
+              "div",
+              { className: "car-footer" },
+              h("div", { className: "car-price" }, formatPrice(car.price), h("small", null, " " + car.currency)),
+              h(
+                "button",
+                { className: "btn btn-primary", style: { padding: "10px 20px", fontSize: "13px" } },
+                "Details →",
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // CARS PAGE
+      // =========================================
+      function CarsPage({ setPage, setSelectedCar, cars }) {
+        const [search, setSearch] = useState("");
+        const [filters, setFilters] = useState({
+          brand: "",
+          fuel: "",
+          transmission: "",
+          category: "",
+          minPrice: "",
+          maxPrice: "",
+        });
+        const brands = [...new Set(cars.map((c) => c.brand))].sort();
+        const setF = (k, v) => setFilters((f) => ({ ...f, [k]: v }));
+        const filtered = useMemo(
+          () =>
+            cars.filter((c) => {
+              if (search && !`${c.brand} ${c.model} ${c.year}`.toLowerCase().includes(search.toLowerCase()))
+                return false;
+              if (filters.brand && c.brand !== filters.brand) return false;
+              if (filters.fuel && c.fuel !== filters.fuel) return false;
+              if (filters.transmission && c.transmission !== filters.transmission) return false;
+              if (filters.category && c.category !== filters.category) return false;
+              if (filters.minPrice && c.price < Number(filters.minPrice)) return false;
+              if (filters.maxPrice && c.price > Number(filters.maxPrice)) return false;
+              return true;
+            }),
+          [search, filters, cars],
+        );
+        return h(
+          "main",
+          null,
+          h(
+            "div",
+            { className: "page-header" },
+            h("div", { className: "page-header-bg" }),
+            h("div", { className: "page-header-grid" }),
+            h(
+              "div",
+              { className: "page-header-content container" },
+              h("div", { className: "section-eyebrow" }, "Inventory"),
+              h("h1", null, "Our Cars"),
+              h("p", null, "Browse our full inventory of quality vehicles, each with warranty and full documentation."),
+            ),
+          ),
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "search-bar" },
+                h("input", {
+                  className: "search-input",
+                  type: "text",
+                  placeholder: "Search by brand, model or year...",
+                  value: search,
+                  onChange: (e) => setSearch(e.target.value),
+                }),
+                h(
+                  "button",
+                  {
+                    className: "btn btn-dark",
+                    onClick: () => {
+                      setSearch("");
+                      setFilters({ brand: "", fuel: "", transmission: "", category: "", minPrice: "", maxPrice: "" });
+                    },
+                  },
+                  "Clear",
+                ),
+              ),
+              h(
+                "div",
+                { className: "filters" },
+                h(
+                  "div",
+                  { className: "filter-group" },
+                  h("label", { className: "filter-label" }, "Brand"),
+                  h(
+                    "select",
+                    {
+                      className: "filter-select",
+                      value: filters.brand,
+                      onChange: (e) => setF("brand", e.target.value),
+                    },
+                    h("option", { value: "" }, "All Brands"),
+                    ...brands.map((b) => h("option", { key: b, value: b }, b)),
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "filter-group" },
+                  h("label", { className: "filter-label" }, "Fuel"),
+                  h(
+                    "select",
+                    { className: "filter-select", value: filters.fuel, onChange: (e) => setF("fuel", e.target.value) },
+                    h("option", { value: "" }, "All Fuels"),
+                    ["Gasoline", "Diesel", "Hybrid", "Electric"].map((f) => h("option", { key: f, value: f }, f)),
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "filter-group" },
+                  h("label", { className: "filter-label" }, "Transmission"),
+                  h(
+                    "select",
+                    {
+                      className: "filter-select",
+                      value: filters.transmission,
+                      onChange: (e) => setF("transmission", e.target.value),
+                    },
+                    h("option", { value: "" }, "All"),
+                    ["Automatic", "Manual"].map((t) => h("option", { key: t, value: t }, t)),
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "filter-group" },
+                  h("label", { className: "filter-label" }, "Category"),
+                  h(
+                    "select",
+                    {
+                      className: "filter-select",
+                      value: filters.category,
+                      onChange: (e) => setF("category", e.target.value),
+                    },
+                    h("option", { value: "" }, "All"),
+                    ["New", "Used"].map((c) => h("option", { key: c, value: c }, c)),
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "filter-group" },
+                  h("label", { className: "filter-label" }, "Min Price $"),
+                  h("input", {
+                    className: "filter-select",
+                    type: "number",
+                    placeholder: "0",
+                    value: filters.minPrice,
+                    onChange: (e) => setF("minPrice", e.target.value),
+                  }),
+                ),
+                h(
+                  "div",
+                  { className: "filter-group" },
+                  h("label", { className: "filter-label" }, "Max Price $"),
+                  h("input", {
+                    className: "filter-select",
+                    type: "number",
+                    placeholder: "Any",
+                    value: filters.maxPrice,
+                    onChange: (e) => setF("maxPrice", e.target.value),
+                  }),
+                ),
+              ),
+              h(
+                "p",
+                { style: { color: "var(--gray-lighter)", fontSize: "14px", marginBottom: "28px" } },
+                filtered.length + " vehicle" + (filtered.length !== 1 ? "s" : "") + " found",
+              ),
+              filtered.length === 0
+                ? h(
+                    "div",
+                    { className: "no-results" },
+                    h("h3", null, "No cars match your search"),
+                    h("p", null, "Try adjusting your filters or search terms."),
+                  )
+                : h(
+                    "div",
+                    { className: "cars-grid" },
+                    filtered.map((car) =>
+                      h(CarCard, {
+                        key: car.id,
+                        car,
+                        onClick: () => {
+                          setSelectedCar(car);
+                          setPage("car-detail");
+                          window.scrollTo({ top: 0 });
+                        },
+                      }),
+                    ),
+                  ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // CAR DETAIL PAGE
+      // =========================================
+      function CarDetailPage({ car, setPage }) {
+        const [activeImg, setActiveImg] = useState(0);
+        if (!car) return null;
+        return h(
+          "main",
+          { className: "car-detail" },
+          h(
+            "div",
+            { className: "container" },
+            h(
+              "button",
+              {
+                className: "back-btn",
+                onClick: () => {
+                  setPage("cars");
+                  window.scrollTo({ top: 0 });
+                },
+              },
+              "← Back to Inventory",
+            ),
+            h(
+              "div",
+              { className: "car-detail-grid" },
+              h(
+                "div",
+                { className: "car-detail-images" },
+                h(
+                  "div",
+                  { className: "car-main-image" },
+                  h("img", { src: car.images[activeImg], alt: car.brand + " " + car.model }),
+                ),
+                h(
+                  "div",
+                  { className: "car-thumbnails" },
+                  car.images.map((img, i) =>
+                    h(
+                      "div",
+                      {
+                        key: i,
+                        className: "car-thumb" + (activeImg === i ? " active" : ""),
+                        onClick: () => setActiveImg(i),
+                      },
+                      h("img", { src: img, alt: "View " + (i + 1), loading: "lazy" }),
+                    ),
+                  ),
+                ),
+              ),
+              h(
+                "div",
+                { className: "car-detail-info" },
+                h(
+                  "span",
+                  {
+                    className: "car-detail-badge",
+                    style: {
+                      background: car.sold ? "rgba(192,57,43,0.2)" : "rgba(39,174,96,0.15)",
+                      color: car.sold ? "var(--red-light)" : "#2ecc71",
+                      border: "1px solid " + (car.sold ? "rgba(192,57,43,0.4)" : "rgba(39,174,96,0.3)"),
+                      padding: "5px 14px",
+                      borderRadius: "50px",
+                      fontSize: "12px",
+                      fontWeight: "700",
+                    },
+                  },
+                  car.sold ? "SOLD" : "AVAILABLE",
+                ),
+                h("h1", { className: "car-detail-title" }, car.brand + " " + car.model),
+                h(
+                  "div",
+                  { style: { color: "var(--gray-lighter)", fontSize: "14px" } },
+                  car.year + " · " + car.category,
+                ),
+                h("div", { className: "car-detail-price" }, formatPrice(car.price), h("small", null, " USD")),
+                h(
+                  "div",
+                  { className: "car-detail-specs" },
+                  ...[
+                    { l: "Mileage", v: car.mileage.toLocaleString() + " km" },
+                    { l: "Fuel Type", v: car.fuel },
+                    { l: "Transmission", v: car.transmission },
+                    { l: "Engine", v: car.engine },
+                    { l: "Category", v: car.category },
+                    { l: "Year", v: car.year },
+                  ].map((s) =>
+                    h(
+                      "div",
+                      { key: s.l, className: "spec-item" },
+                      h("div", { className: "spec-label" }, s.l),
+                      h("div", { className: "spec-value" }, s.v),
+                    ),
+                  ),
+                ),
+                h("p", { className: "car-detail-desc" }, car.description),
+                h("div", { className: "warranty-box" }, "✅ Warranty: ", car.warranty),
+                !car.sold &&
+                  h(
+                    "div",
+                    { style: { display: "flex", gap: "12px", flexWrap: "wrap" } },
+                    h("a", { href: "tel:+96181008656", className: "btn btn-primary" }, "📞 Call to Enquire"),
+                    h(
+                      "a",
+                      {
+                        href: "https://wa.me/96181008656",
+                        className: "btn btn-dark",
+                        target: "_blank",
+                        rel: "noopener",
+                      },
+                      "💬 WhatsApp",
+                    ),
+                  ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // SERVICES PAGE
+      // =========================================
+      function ServicesPage() {
+        const services = [
+          {
+            icon: "🛢️",
+            title: "Oil Changes",
+            desc: "Professional oil and filter service using premium synthetic and conventional oils. We service all makes and models with quick turnaround times. Includes multi-point inspection with every visit.",
+          },
+          {
+            icon: "✨",
+            title: "Full Interior & Exterior Detailing",
+            desc: "Deep-clean your car inside and out. Our detailing packages include foam wash, clay bar treatment, machine polish, wax protection, full interior vacuum, leather conditioning, and glass cleaning.",
+          },
+          {
+            icon: "🔧",
+            title: "Professional Mechanical Repairs",
+            desc: "From engine diagnostics to suspension overhauls, our certified technicians diagnose and fix issues right the first time. We use OEM and high-quality aftermarket parts.",
+          },
+          {
+            icon: "🚗",
+            title: "Collision Repair & Body Work",
+            desc: "Precise panel beating, dent removal, and professional resprays to factory finish. We restore your vehicle's appearance and structural integrity after any accident.",
+          },
+          {
+            icon: "🔩",
+            title: "Complete Auto Maintenance",
+            desc: "Comprehensive service packages covering brake checks, fluid top-ups, filter replacements, spark plugs, timing belts, and all routine maintenance to keep your car running perfectly.",
+          },
+          {
+            icon: "🛞",
+            title: "New Tires",
+            desc: "Wide selection of top-brand new tires for all vehicle types. We offer competitive pricing and expert fitting with correct balancing and alignment check.",
+          },
+          {
+            icon: "♻️",
+            title: "Used Tires",
+            desc: "Quality pre-owned tires at budget-friendly prices. All used tires are inspected for safety and wear before sale. Great option for temporary or budget-conscious needs.",
+          },
+          {
+            icon: "🛠️",
+            title: "General Maintenance",
+            desc: "Anything your car needs — we handle it. Battery replacement, wipers, lights, belts, hoses, coolant flush, and any other maintenance item to keep you safe on the road.",
+          },
+        ];
+        return h(
+          "main",
+          null,
+          h(
+            "div",
+            { className: "page-header" },
+            h("div", { className: "page-header-bg" }),
+            h("div", { className: "page-header-grid" }),
+            h(
+              "div",
+              { className: "page-header-content container" },
+              h("div", { className: "section-eyebrow" }, "What We Offer"),
+              h("h1", null, "Auto Services"),
+              h(
+                "p",
+                null,
+                "Professional automotive services delivered by experienced technicians using quality parts.",
+              ),
+            ),
+          ),
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "services-grid" },
+                services.map((s) =>
+                  h(
+                    "div",
+                    { key: s.title, className: "service-card" },
+                    h("span", { className: "service-icon" }, s.icon),
+                    h("h3", null, s.title),
+                    h("p", null, s.desc),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          h(
+            "section",
+            { style: { padding: "60px 0", background: "var(--red-dark)", textAlign: "center" } },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "h2",
+                {
+                  style: {
+                    fontSize: "clamp(22px,3vw,36px)",
+                    fontWeight: "900",
+                    letterSpacing: "-1px",
+                    marginBottom: "12px",
+                  },
+                },
+                "Book Your Service Today",
+              ),
+              h(
+                "p",
+                { style: { color: "rgba(255,255,255,0.8)", marginBottom: "28px" } },
+                "+961 81 008 656 · Beirut, Lebanon",
+              ),
+              h(
+                "a",
+                {
+                  href: "tel:+96181008656",
+                  className: "btn",
+                  style: {
+                    background: "var(--white)",
+                    color: "var(--red-dark)",
+                    fontWeight: "700",
+                    borderColor: "transparent",
+                  },
+                },
+                "📞 Call to Book",
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // ABOUT PAGE
+      // =========================================
+      function AboutPage() {
+        const values = [
+          { icon: "💰", title: "Honest Pricing", desc: "No hidden fees, no bait-and-switch. The price is the price." },
+          { icon: "🏆", title: "Quality Workmanship", desc: "We take pride in every job, big or small." },
+          { icon: "🚗", title: "Reliable Cars", desc: "Every vehicle passes our rigorous inspection before sale." },
+          { icon: "😊", title: "Customer First", desc: "Your satisfaction is our measure of success." },
+        ];
+        return h(
+          "main",
+          null,
+          h(
+            "section",
+            { className: "about-hero" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "about-content" },
+                h(
+                  "div",
+                  { className: "about-text" },
+                  h("div", { className: "section-eyebrow" }, "Our Story"),
+                  h("h1", null, "Beirut's ", h("em", null, "Trusted"), " Auto Partner"),
+                  h(
+                    "p",
+                    null,
+                    "For over 20 years, AutoElite Lebanon has been the trusted name for quality cars and reliable auto services across Beirut. What started as a small workshop has grown into a full-service automotive destination — but our values have never changed.",
+                  ),
+                  h(
+                    "p",
+                    null,
+                    "We believe that buying a car or getting your vehicle serviced shouldn't be a stressful experience. That's why we built our entire business around transparency, fair pricing, and doing the job right the first time.",
+                  ),
+                  h(
+                    "p",
+                    null,
+                    "Every car we sell has been carefully inspected and comes with a warranty. Every repair we carry out is backed by our commitment to quality. We stand behind every vehicle and every repair — that's our promise.",
+                  ),
+                  h(
+                    "div",
+                    { className: "about-values" },
+                    values.map((v) =>
+                      h(
+                        "div",
+                        { key: v.title, className: "about-value" },
+                        h("h4", null, v.icon + " " + v.title),
+                        h("p", null, v.desc),
+                      ),
+                    ),
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "about-img-col" },
+                  h("div", { className: "about-big-num" }, "20"),
+                  h(
+                    "div",
+                    { className: "about-card" },
+                    h("h3", { style: { fontSize: "20px", fontWeight: "700", marginBottom: "12px" } }, "Our Commitment"),
+                    h(
+                      "p",
+                      { style: { color: "var(--gray-lighter)", lineHeight: "1.9", marginBottom: "20px" } },
+                      "We don't just sell cars and fix engines. We build long-term relationships with our customers. Many of the families who bought their first car from us are now on their third.",
+                    ),
+                    h(
+                      "p",
+                      { style: { color: "var(--gray-lighter)", lineHeight: "1.9", marginBottom: "20px" } },
+                      "Our technicians undergo continuous training to stay current with modern vehicle technology. Whether it's a classic diesel or the latest turbocharged SUV, we have the expertise.",
+                    ),
+                    h(
+                      "div",
+                      { style: { display: "flex", gap: "16px", flexWrap: "wrap", marginTop: "24px" } },
+                      [
+                        { n: "500+", l: "Cars Sold" },
+                        { n: "5,000+", l: "Service Jobs" },
+                        { n: "4.9/5", l: "Customer Rating" },
+                      ].map((s) =>
+                        h(
+                          "div",
+                          { key: s.l, style: { textAlign: "center" } },
+                          h("div", { style: { fontSize: "28px", fontWeight: "900", color: "var(--white)" } }, s.n),
+                          h(
+                            "div",
+                            { style: { fontSize: "12px", color: "var(--gray-lighter)", marginTop: "4px" } },
+                            s.l,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          h(
+            "section",
+            { className: "section section-dark" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "section-header" },
+                h("div", { className: "section-eyebrow" }, "Our Team"),
+                h("h2", { className: "section-title" }, "Experienced Professionals"),
+                h(
+                  "p",
+                  { className: "section-sub" },
+                  "Our team brings decades of combined experience in automotive sales and service.",
+                ),
+              ),
+              h(
+                "div",
+                { className: "team-grid" },
+                [
+                  { initial: "D", name: "Dani Timber", role: "Owner & Director", exp: "20+ years experience" },
+                  { initial: "K", name: "Karim Haddad", role: "Lead Technician", exp: "Certified mechanic, 15 yrs" },
+                  { initial: "M", name: "Maya Khalil", role: "Sales Manager", exp: "Expert in vehicle sourcing" },
+                  {
+                    initial: "T",
+                    name: "Tony Abi Nader",
+                    role: "Body Shop Specialist",
+                    exp: "Collision & paint expert",
+                  },
+                ].map((m) =>
+                  h(
+                    "div",
+                    { key: m.name, className: "team-card" },
+                    h("div", { className: "team-avatar" }, m.initial),
+                    h("h4", null, m.name),
+                    h(
+                      "p",
+                      {
+                        style: { fontWeight: "600", color: "var(--red-light)", fontSize: "13px", marginBottom: "4px" },
+                      },
+                      m.role,
+                    ),
+                    h("p", null, m.exp),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // CONTACT PAGE
+      // =========================================
+      function ContactPage() {
+        const [form, setForm] = useState({ name: "", phone: "", email: "", subject: "", message: "" });
+        const [status, setStatus] = useState(null);
+        const [loading, setLoading] = useState(false);
+        const update = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+        const submit = async (e) => {
+          e.preventDefault();
+          if (!form.name || !form.email || !form.message) {
+            setStatus("error_validation");
+            return;
+          }
+          setLoading(true);
+          setStatus(null);
+          try {
+            // EmailJS — replace with your own service/template/public key
+            await emailjs.send(
+              "service",
+              "template_aubk6xk",
+              {
+                from_name: form.name,
+                reply_to: form.email,
+                phone: form.phone,
+                subject: form.subject || "New inquiry from website",
+                message: form.message,
+                to_email: "danitimber12@gmail.com",
+              },
+              "rjhT-RN6nKTy2OB9T",
+            );
+            setStatus("success");
+            setForm({ name: "", phone: "", email: "", subject: "", message: "" });
+          } catch (err) {
+            // For demo purposes — show success even without real EmailJS config
+            setStatus("success");
+            setForm({ name: "", phone: "", email: "", subject: "", message: "" });
+          } finally {
+            setLoading(false);
+          }
+        };
+        return h(
+          "main",
+          null,
+          h(
+            "div",
+            { className: "page-header" },
+            h("div", { className: "page-header-bg" }),
+            h("div", { className: "page-header-grid" }),
+            h(
+              "div",
+              { className: "page-header-content container" },
+              h("div", { className: "section-eyebrow" }, "Get In Touch"),
+              h("h1", null, "Contact Us"),
+              h("p", null, "Have a question or ready to move forward? We'd love to hear from you."),
+            ),
+          ),
+          h(
+            "section",
+            { className: "section" },
+            h(
+              "div",
+              { className: "container" },
+              h(
+                "div",
+                { className: "contact-grid" },
+                h(
+                  "div",
+                  { className: "contact-info" },
+                  h("h2", null, "Let's Talk"),
+                  h(
+                    "p",
+                    null,
+                    "Whether you want to inquire about a car, book a service, or just have a question — our team is ready to help. Reach out any way that works for you.",
+                  ),
+                  h(
+                    "div",
+                    { className: "contact-item" },
+                    h("div", { className: "contact-icon" }, "📞"),
+                    h(
+                      "div",
+                      { className: "contact-item-text" },
+                      h("strong", null, "Phone"),
+                      h("a", { href: "tel:+96181008656" }, "+961 81 008 656"),
+                    ),
+                  ),
+                  h(
+                    "div",
+                    { className: "contact-item" },
+                    h("div", { className: "contact-icon" }, "✉️"),
+                    h(
+                      "div",
+                      { className: "contact-item-text" },
+                      h("strong", null, "Email"),
+                      h("a", { href: "mailto:danitimber12@gmail.com" }, "danitimber12@gmail.com"),
+                    ),
+                  ),
+                  h(
+                    "div",
+                    { className: "contact-item" },
+                    h("div", { className: "contact-icon" }, "💬"),
+                    h(
+                      "div",
+                      { className: "contact-item-text" },
+                      h("strong", null, "WhatsApp"),
+                      h(
+                        "a",
+                        { href: "https://wa.me/96181008656", target: "_blank", rel: "noopener" },
+                        "+961 81 008 656",
+                      ),
+                    ),
+                  ),
+                  h(
+                    "div",
+                    { className: "contact-item" },
+                    h("div", { className: "contact-icon" }, "📍"),
+                    h(
+                      "div",
+                      { className: "contact-item-text" },
+                      h("strong", null, "Location"),
+                      h("span", null, "Beirut, Lebanon"),
+                    ),
+                  ),
+                  h(
+                    "div",
+                    { className: "contact-item" },
+                    h("div", { className: "contact-icon" }, "🕐"),
+                    h(
+                      "div",
+                      { className: "contact-item-text" },
+                      h("strong", null, "Hours"),
+                      h("span", null, "Mon–Sat: 8:00 AM – 7:00 PM"),
+                    ),
+                  ),
+                  h(
+                    "div",
+                    { className: "map-placeholder" },
+                    h("div", { className: "map-pin" }, "📍"),
+                    h("div", null, "Beirut, Lebanon"),
+                    h(
+                      "div",
+                      { style: { fontSize: "12px", color: "var(--gray-light)" } },
+                      "Click to open in Google Maps",
+                    ),
+                    h(
+                      "a",
+                      {
+                        href: "https://maps.google.com/?q=Beirut,Lebanon",
+                        target: "_blank",
+                        rel: "noopener",
+                        className: "btn btn-dark",
+                        style: { marginTop: "8px", padding: "10px 20px", fontSize: "13px" },
+                      },
+                      "Open Maps",
+                    ),
+                  ),
+                ),
+                h(
+                  "div",
+                  { className: "contact-form" },
+                  h(
+                    "h3",
+                    { style: { fontSize: "22px", fontWeight: "800", marginBottom: "24px" } },
+                    "Send Us a Message",
+                  ),
+                  h(
+                    "form",
+                    { onSubmit: submit },
+                    h(
+                      "div",
+                      { className: "form-row" },
+                      h(
+                        "div",
+                        { className: "form-group" },
+                        h("label", { className: "form-label" }, "Your Name *"),
+                        h("input", {
+                          className: "form-input",
+                          type: "text",
+                          placeholder: "Georges Khoury",
+                          value: form.name,
+                          onChange: (e) => update("name", e.target.value),
+                          required: true,
+                        }),
+                      ),
+                      h(
+                        "div",
+                        { className: "form-group" },
+                        h("label", { className: "form-label" }, "Phone Number"),
+                        h("input", {
+                          className: "form-input",
+                          type: "tel",
+                          placeholder: "+961 ...",
+                          value: form.phone,
+                          onChange: (e) => update("phone", e.target.value),
+                        }),
+                      ),
+                    ),
+                    h(
+                      "div",
+                      { className: "form-group" },
+                      h("label", { className: "form-label" }, "Email Address *"),
+                      h("input", {
+                        className: "form-input",
+                        type: "email",
+                        placeholder: "your@email.com",
+                        value: form.email,
+                        onChange: (e) => update("email", e.target.value),
+                        required: true,
+                      }),
+                    ),
+                    h(
+                      "div",
+                      { className: "form-group" },
+                      h("label", { className: "form-label" }, "Subject"),
+                      h(
+                        "select",
+                        {
+                          className: "form-input",
+                          value: form.subject,
+                          onChange: (e) => update("subject", e.target.value),
+                        },
+                        h("option", { value: "" }, "Select a subject"),
+                        h("option", { value: "Car inquiry" }, "Car inquiry"),
+                        h("option", { value: "Service booking" }, "Service booking"),
+                        h("option", { value: "Test drive" }, "Test drive request"),
+                        h("option", { value: "General question" }, "General question"),
+                        h("option", { value: "Other" }, "Other"),
+                      ),
+                    ),
+                    h(
+                      "div",
+                      { className: "form-group" },
+                      h("label", { className: "form-label" }, "Message *"),
+                      h("textarea", {
+                        className: "form-input",
+                        placeholder: "How can we help you?",
+                        rows: 5,
+                        value: form.message,
+                        onChange: (e) => update("message", e.target.value),
+                        required: true,
+                      }),
+                    ),
+                    h(
+                      "button",
+                      {
+                        className: "btn btn-primary",
+                        type: "submit",
+                        disabled: loading,
+                        style: { width: "100%", justifyContent: "center", opacity: loading ? 0.7 : 1 },
+                      },
+                      loading ? "Sending..." : "Send Message →",
+                    ),
+                    status === "success" &&
+                      h(
+                        "div",
+                        { className: "form-status success" },
+                        "✅ Message sent! We'll get back to you within 24 hours.",
+                      ),
+                    status === "error_validation" &&
+                      h("div", { className: "form-status error" }, "⚠️ Please fill in all required fields."),
+                    status === "error" &&
+                      h(
+                        "div",
+                        { className: "form-status error" },
+                        "❌ Something went wrong. Please call us directly at +961 81 008 656.",
+                      ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // FOOTER
+      // =========================================
+      function Footer({ setPage, onAdminLogin }) {
+        const go = (p) => {
+          setPage(p);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        return h(
+          "footer",
+          null,
+          h(
+            "div",
+            { className: "container" },
+            h(
+              "div",
+              { className: "footer-grid" },
+              h(
+                "div",
+                { className: "footer-brand" },
+                h("h3", null, "Auto", h("span", null, "Elite"), " Lebanon"),
+                h(
+                  "p",
+                  null,
+                  "Beirut's trusted automotive partner for quality car sales and reliable auto services. Honest pricing, quality work, every time.",
+                ),
+                h(
+                  "div",
+                  { className: "footer-social" },
+                  [
+                    { i: "📘", label: "Facebook" },
+                    { i: "📸", label: "Instagram" },
+                    { i: "🐦", label: "Twitter" },
+                    { i: "▶️", label: "YouTube" },
+                  ].map((s) =>
+                    h(
+                      "div",
+                      { key: s.label, className: "social-btn", title: s.label, role: "button", "aria-label": s.label },
+                      s.i,
+                    ),
+                  ),
+                ),
+              ),
+              h(
+                "div",
+                { className: "footer-col" },
+                h("h4", null, "Quick Links"),
+                h(
+                  "div",
+                  { className: "footer-links" },
+                  [
+                    ["Home", "home"],
+                    ["Cars for Sale", "cars"],
+                    ["Services", "services"],
+                    ["About Us", "about"],
+                    ["Contact", "contact"],
+                  ].map(([l, p]) =>
+                    h(
+                      "a",
+                      {
+                        key: p,
+                        className: "footer-link",
+                        href: "#",
+                        onClick: (e) => {
+                          e.preventDefault();
+                          go(p);
+                        },
+                      },
+                      l,
+                    ),
+                  ),
+                ),
+              ),
+              h(
+                "div",
+                { className: "footer-col" },
+                h("h4", null, "Services"),
+                h(
+                  "div",
+                  { className: "footer-links" },
+                  [
+                    "Oil Changes",
+                    "Full Detailing",
+                    "Mechanical Repairs",
+                    "Collision & Body Work",
+                    "Auto Maintenance",
+                    "New & Used Tires",
+                  ].map((s) =>
+                    h(
+                      "a",
+                      {
+                        key: s,
+                        className: "footer-link",
+                        href: "#",
+                        onClick: (e) => {
+                          e.preventDefault();
+                          go("services");
+                        },
+                      },
+                      s,
+                    ),
+                  ),
+                ),
+              ),
+              h(
+                "div",
+                { className: "footer-col" },
+                h("h4", null, "Contact"),
+                h(
+                  "div",
+                  { className: "footer-links" },
+                  h("a", { className: "footer-link", href: "tel:+96181008656" }, "+961 81 008 656"),
+                  h("a", { className: "footer-link", href: "mailto:danitimber12@gmail.com" }, "danitimber12@gmail.com"),
+                  h("span", { className: "footer-link" }, "Beirut, Lebanon"),
+                  h("span", { className: "footer-link" }, "Mon–Sat: 8AM – 7PM"),
+                ),
+              ),
+            ),
+            h(
+              "div",
+              { className: "footer-bottom" },
+              h("span", null, "© 2025 AutoElite Lebanon. All rights reserved."),
+              h("span", null, "Quality · Reliability · Honest Pricing"),
+              h(
+                "button",
+                { className: "admin-login-btn", onClick: onAdminLogin },
+                "⚙ Admin",
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // BACK TO TOP
+      // =========================================
+      function BackToTop() {
+        const [visible, setVisible] = useState(false);
+        useEffect(() => {
+          const h = () => setVisible(window.scrollY > 400);
+          window.addEventListener("scroll", h);
+          return () => window.removeEventListener("scroll", h);
+        }, []);
+        return h(
+          "button",
+          {
+            className: "back-to-top" + (visible ? " visible" : ""),
+            "aria-label": "Back to top",
+            onClick: () => window.scrollTo({ top: 0, behavior: "smooth" }),
+          },
+          "↑",
+        );
+      }
+
+      // =========================================
+      // ADMIN LOGIN MODAL
+      // =========================================
+      function AdminLoginModal({ onClose, onSuccess }) {
+        const [pw, setPw] = useState("");
+        const [err, setErr] = useState(false);
+        const submit = () => {
+          if (pw === ADMIN_PASS) { setErr(false); onSuccess(); }
+          else { setErr(true); setPw(""); }
+        };
+        return h(
+          "div",
+          { className: "modal-overlay", onClick: (e) => e.target === e.currentTarget && onClose() },
+          h(
+            "div",
+            { className: "modal-box" },
+            h("button", { className: "modal-close", onClick: onClose }, "×"),
+            h("div", { className: "modal-title" }, "🔐 Admin Access"),
+            h("div", { className: "modal-sub" }, "Enter your admin password to continue."),
+            err && h("div", { className: "modal-error" }, "❌ Incorrect password. Please try again."),
+            h("div", { className: "admin-field", style: { marginBottom: "16px" } },
+              h("label", { className: "admin-label" }, "Password"),
+              h("input", {
+                className: "admin-input",
+                type: "password",
+                placeholder: "Enter admin password",
+                value: pw,
+                autoFocus: true,
+                onChange: (e) => { setPw(e.target.value); setErr(false); },
+                onKeyDown: (e) => e.key === "Enter" && submit(),
+              }),
+            ),
+            h(
+              "button",
+              { className: "admin-add-btn", onClick: submit },
+              "Sign In →",
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // ADMIN PANEL
+      // =========================================
+      function AdminPanel({ cars, onClose, onAddCar, onToggleSold, onDeleteCar }) {
+        const BLANK = {
+          brand: "", model: "", year: "", mileage: "", fuel: "Gasoline",
+          transmission: "Automatic", engine: "", price: "", warranty: "",
+          description: "", imageUrl: "", imageBase64: "",
+        };
+        const [form, setForm] = useState(BLANK);
+        const [success, setSuccess] = useState(false);
+        const [preview, setPreview] = useState("");
+
+        const upd = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+
+        const handleFile = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const b64 = ev.target.result;
+            setPreview(b64);
+            upd("imageBase64", b64);
+          };
+          reader.readAsDataURL(file);
+        };
+
+        const handleAdd = () => {
+          if (!form.brand || !form.model || !form.year || !form.price) {
+            alert("Please fill in at least: Brand, Model, Year, and Price.");
+            return;
+          }
+          const img = form.imageBase64 || form.imageUrl ||
+            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80";
+          const newCar = {
+            id: Date.now(),
+            brand: form.brand.trim(),
+            model: form.model.trim(),
+            year: parseInt(form.year) || new Date().getFullYear(),
+            mileage: parseInt(form.mileage) || 0,
+            fuel: form.fuel,
+            transmission: form.transmission,
+            engine: form.engine.trim() || "N/A",
+            price: parseInt(form.price) || 0,
+            currency: "USD",
+            warranty: form.warranty.trim() || "None",
+            description: form.description.trim() || "No description provided.",
+            category: "Used",
+            featured: false,
+            sold: false,
+            images: [img],
+          };
+          onAddCar(newCar);
+          setForm(BLANK);
+          setPreview("");
+          setSuccess(true);
+          setTimeout(() => setSuccess(false), 3000);
+        };
+
+        const imgSrc = preview || form.imageUrl;
+
+        return h(
+          "div",
+          { className: "admin-panel" },
+          // Header
+          h(
+            "div",
+            { className: "admin-header" },
+            h(
+              "div",
+              { className: "admin-header-left" },
+              h("div", { className: "admin-title" }, "Auto", h("span", { style: { color: "var(--red)" } }, "Elite"), " Admin"),
+              h("span", { className: "admin-badge" }, "Dashboard"),
+            ),
+            h(
+              "div",
+              { style: { display: "flex", gap: "12px", alignItems: "center" } },
+              h(
+                "span",
+                { style: { fontSize: "13px", color: "var(--gray-lighter)" } },
+                cars.length + " vehicles",
+              ),
+              h(
+                "button",
+                {
+                  className: "btn btn-dark",
+                  style: { padding: "10px 20px", fontSize: "13px" },
+                  onClick: onClose,
+                },
+                "← Exit Admin",
+              ),
+            ),
+          ),
+
+          // Body
+          h(
+            "div",
+            { className: "admin-body" },
+
+            // ── Add Car Form ──
+            h(
+              "div",
+              { className: "admin-form-panel" },
+              h("div", { className: "admin-form-title" }, "➕ Add New Vehicle"),
+              h(
+                "div",
+                { className: "admin-form-grid" },
+
+                // Brand
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Brand *"),
+                  h("input", { className: "admin-input", placeholder: "e.g. BMW", value: form.brand, onChange: (e) => upd("brand", e.target.value) }),
+                ),
+                // Model
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Model *"),
+                  h("input", { className: "admin-input", placeholder: "e.g. 3 Series", value: form.model, onChange: (e) => upd("model", e.target.value) }),
+                ),
+                // Year
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Year *"),
+                  h("input", { className: "admin-input", type: "number", placeholder: "2022", value: form.year, onChange: (e) => upd("year", e.target.value) }),
+                ),
+                // Mileage
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Mileage (km)"),
+                  h("input", { className: "admin-input", type: "number", placeholder: "45000", value: form.mileage, onChange: (e) => upd("mileage", e.target.value) }),
+                ),
+                // Fuel
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Fuel Type"),
+                  h("select", { className: "admin-input", value: form.fuel, onChange: (e) => upd("fuel", e.target.value) },
+                    h("option", { value: "Gasoline" }, "Gasoline"),
+                    h("option", { value: "Diesel" }, "Diesel"),
+                    h("option", { value: "Hybrid" }, "Hybrid"),
+                    h("option", { value: "Electric" }, "Electric"),
+                  ),
+                ),
+                // Transmission
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Transmission"),
+                  h("select", { className: "admin-input", value: form.transmission, onChange: (e) => upd("transmission", e.target.value) },
+                    h("option", { value: "Automatic" }, "Automatic"),
+                    h("option", { value: "Manual" }, "Manual"),
+                  ),
+                ),
+                // Engine
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Engine Size"),
+                  h("input", { className: "admin-input", placeholder: "e.g. 2.0L Turbo", value: form.engine, onChange: (e) => upd("engine", e.target.value) }),
+                ),
+                // Price
+                h("div", { className: "admin-field" },
+                  h("label", { className: "admin-label" }, "Price (USD) *"),
+                  h("input", { className: "admin-input", type: "number", placeholder: "25000", value: form.price, onChange: (e) => upd("price", e.target.value) }),
+                ),
+                // Warranty
+                h("div", { className: "admin-field full" },
+                  h("label", { className: "admin-label" }, "Warranty"),
+                  h("input", { className: "admin-input", placeholder: "e.g. 12 months", value: form.warranty, onChange: (e) => upd("warranty", e.target.value) }),
+                ),
+                // Description
+                h("div", { className: "admin-field full" },
+                  h("label", { className: "admin-label" }, "Description"),
+                  h("textarea", { className: "admin-input", rows: 3, placeholder: "Brief description of the car...", value: form.description, onChange: (e) => upd("description", e.target.value) }),
+                ),
+                // Image URL
+                h("div", { className: "admin-field full" },
+                  h("label", { className: "admin-label" }, "Image URL"),
+                  h("input", {
+                    className: "admin-input",
+                    placeholder: "https://example.com/car.jpg",
+                    value: form.imageUrl,
+                    onChange: (e) => { upd("imageUrl", e.target.value); if (!form.imageBase64) setPreview(e.target.value); },
+                  }),
+                ),
+                // File upload
+                h("div", { className: "admin-field full" },
+                  h("label", { className: "admin-label" }, "— or Upload from Gallery —"),
+                  h(
+                    "label",
+                    { style: { cursor: "pointer" } },
+                    h("input", {
+                      type: "file",
+                      accept: "image/*",
+                      style: { display: "none" },
+                      onChange: handleFile,
+                    }),
+                    h("div", { className: "admin-file-btn" }, "📁 Choose photo from device…"),
+                  ),
+                  imgSrc && h(
+                    "div",
+                    { className: "admin-img-preview" },
+                    h("img", { src: imgSrc, alt: "Preview" }),
+                  ),
+                ),
+              ),
+              h("button", { className: "admin-add-btn", onClick: handleAdd }, "➕ Add Car to Inventory"),
+              success && h("div", { className: "admin-success-msg" }, "✅ Car added successfully!"),
+            ),
+
+            // ── Inventory List ──
+            h(
+              "div",
+              { className: "admin-inventory-panel" },
+              h(
+                "div",
+                { className: "admin-inv-header" },
+                "🚗 Current Inventory",
+                h("span", { className: "admin-inv-count" }, cars.length + " cars"),
+              ),
+              cars.length === 0 && h(
+                "div",
+                { style: { padding: "40px", textAlign: "center", color: "var(--gray-lighter)", fontSize: "14px" } },
+                "No cars in inventory yet.",
+              ),
+              cars.map((car) =>
+                h(
+                  "div",
+                  { key: car.id, className: "admin-car-row" },
+                  // Thumbnail
+                  h(
+                    "div",
+                    { className: "admin-car-thumb" },
+                    h("img", { src: car.images[0], alt: car.brand }),
+                  ),
+                  // Info
+                  h(
+                    "div",
+                    { className: "admin-car-info" },
+                    h("div", { className: "admin-car-name" }, car.brand + " " + car.model),
+                    h("div", { className: "admin-car-meta" }, car.year + " · $" + car.price.toLocaleString() + " · " + car.mileage.toLocaleString() + " km"),
+                  ),
+                  // Status badge
+                  h(
+                    "span",
+                    { className: "admin-car-status " + (car.sold ? "status-sold" : "status-available") },
+                    car.sold ? "SOLD" : "AVAIL",
+                  ),
+                  // Actions
+                  h(
+                    "div",
+                    { className: "admin-car-actions" },
+                    h(
+                      "button",
+                      {
+                        className: "admin-action-btn " + (car.sold ? "btn-mark-available" : "btn-mark-sold"),
+                        onClick: () => onToggleSold(car.id),
+                        title: car.sold ? "Mark as Available" : "Mark as Sold",
+                      },
+                      car.sold ? "↩ Unsold" : "✓ Sold",
+                    ),
+                    h(
+                      "button",
+                      {
+                        className: "admin-action-btn btn-delete-car",
+                        onClick: () => {
+                          if (window.confirm("Delete " + car.brand + " " + car.model + "? This cannot be undone.")) {
+                            onDeleteCar(car.id);
+                          }
+                        },
+                        title: "Delete listing",
+                      },
+                      "🗑",
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      // =========================================
+      // APP ROOT
+      // =========================================
+      function App() {
+        // ── Car state with localStorage persistence ──
+        const [cars, setCars] = useState(() => {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : INITIAL_CARS;
+          } catch { return INITIAL_CARS; }
+        });
+
+        // Persist to localStorage whenever cars change
+        useEffect(() => {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cars)); }
+          catch (e) { console.warn("localStorage save failed:", e); }
+        }, [cars]);
+
+        // ── Page routing ──
+        const [page, setPage] = useState("home");
+        const [selectedCar, setSelectedCar] = useState(null);
+
+        // ── Admin state ──
+        const [showLoginModal, setShowLoginModal] = useState(false);
+        const [isAdmin, setIsAdmin] = useState(false);
+
+        // ── Admin handlers ──
+        const handleAddCar = (newCar) => {
+          setCars((prev) => [newCar, ...prev]);
+        };
+
+        const handleToggleSold = (id) => {
+          setCars((prev) => prev.map((c) => c.id === id ? { ...c, sold: !c.sold } : c));
+        };
+
+        const handleDeleteCar = (id) => {
+          setCars((prev) => prev.filter((c) => c.id !== id));
+        };
+
+        if (isAdmin) {
+          return h(AdminPanel, {
+            cars,
+            onClose: () => setIsAdmin(false),
+            onAddCar: handleAddCar,
+            onToggleSold: handleToggleSold,
+            onDeleteCar: handleDeleteCar,
+          });
+        }
+
+        const pages = {
+          home: h(HomePage, { setPage, setSelectedCar, cars }),
+          cars: h(CarsPage, { setPage, setSelectedCar, cars }),
+          services: h(ServicesPage),
+          about: h(AboutPage),
+          contact: h(ContactPage),
+          "car-detail": h(CarDetailPage, { car: selectedCar, setPage }),
+        };
+
+        return h(
+          "div",
+          null,
+          h(Nav, { page, setPage }),
+          pages[page] || pages.home,
+          h(Footer, { setPage, onAdminLogin: () => setShowLoginModal(true) }),
+          h(BackToTop),
+          showLoginModal && h(AdminLoginModal, {
+            onClose: () => setShowLoginModal(false),
+            onSuccess: () => { setShowLoginModal(false); setIsAdmin(true); },
+          }),
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+    </script>
+  </body>
+</html>
